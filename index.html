@@ -843,8 +843,8 @@
                 <div class="space-y-1.5">
                   <p class="text-slate-500" data-i18n="contact_calls_l">Direct phone lines</p>
                   <div class="flex flex-col gap-1">
-                    <a id="contact-tel-usa" href="tel:+19152662408" class="font-semibold text-slate-900 hover:underline">
-                      USA &amp; Canada: <span class="font-mono">915 266 2408</span>
+                    <a id="contact-tel-usa" href="tel:+19153335483" class="font-semibold text-slate-900 hover:underline">
+                      USA &amp; Canada: <span class="font-mono">915 333 5483</span>
                     </a>
                     <a id="contact-tel-mx" href="tel:+526568204699" class="font-semibold text-slate-900 hover:underline">
                       México: <span class="font-mono">656 820 4699</span>
@@ -945,7 +945,7 @@
       </div>
 
       <div class="flex flex-wrap items-center gap-6 text-xs sm:text-sm">
-        <a id="footer-tel-usa" href="tel:+19152662408" class="hover:text-white transition-colors">USA/CA: (915) 266-2408</a>
+        <a id="footer-tel-usa" href="tel:+19153335483" class="hover:text-white transition-colors">USA/CA: (915) 333-5483</a>
         <a id="footer-tel-mx" href="tel:+526568204699" class="hover:text-white transition-colors">MX: (656) 820-4699</a>
         <a href="mailto:marquezstudioai@gmail.com" class="hover:text-white transition-colors">marquezstudioai@gmail.com</a>
         <a href="https://marquezstudio.github.io/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">marquezstudio.github.io</a>
@@ -962,8 +962,8 @@
       email: "marquezstudioai@gmail.com",
       phoneMX: "656 820 4699",
       phoneMXHref: "tel:+526568204699",
-      phoneUSA: "915 266 2408",
-      phoneUSAHref: "tel:+19152662408",
+      phoneUSA: "915 333 5483",
+      phoneUSAHref: "tel:+19153335483",
       location: "Ciudad Juárez, Chihuahua, México",
       mainUrl: "https://marquezstudio.github.io/",
       apiUrl: "https://script.google.com/macros/s/AKfycbwPaHW3EgSJw3dPSYNrv_8hizAjmJap7ecYHfzumxBmjWpduxlEvrT_7zxTHOsGJWTt/exec", // Pega aquí tu URL /exec de Apps Script (Code_Marquez.gs) para sincronizar en vivo
@@ -977,7 +977,8 @@
         xPixelId: "",
         pinterestTagId: "",
         snapPixelId: "",
-        microsoftUetId: ""
+        microsoftUetId: "",
+        pinterestDomainVerify: ""
       }
     };
 
@@ -1158,6 +1159,14 @@
         window.twq('config', cfg.x_pixel_id);
       }
 
+      // 8a. Pinterest Domain Verify meta tag (si viene desde Panel de Control)
+      if (cfg.pinterest_domain_verify && !document.querySelector('meta[name="p:domain_verify"]')) {
+        var pv = document.createElement('meta');
+        pv.setAttribute('name', 'p:domain_verify');
+        pv.setAttribute('content', String(cfg.pinterest_domain_verify).trim());
+        document.head.appendChild(pv);
+      }
+
       // 8. Pinterest Tag
       if (cfg.pinterest_tag_id && !window.pintrk) {
         !function(e){if(!window.pintrk){window.pintrk=function(){window.pintrk.queue.push(Array.prototype.slice.call(arguments))};
@@ -1217,7 +1226,8 @@
           x_pixel_id: MARQUEZ_CONFIG.tracking.xPixelId,
           pinterest_tag_id: MARQUEZ_CONFIG.tracking.pinterestTagId,
           snap_pixel_id: MARQUEZ_CONFIG.tracking.snapPixelId,
-          microsoft_uet_id: MARQUEZ_CONFIG.tracking.microsoftUetId
+          microsoft_uet_id: MARQUEZ_CONFIG.tracking.microsoftUetId,
+          pinterest_domain_verify: MARQUEZ_CONFIG.tracking.pinterestDomainVerify
         });
         return;
       }

@@ -208,7 +208,7 @@
               <select id="seg-canal" class="px-3 py-2.5 rounded-lg bg-obsidian border border-white/15 text-white">
                 <option value="WhatsApp">WhatsApp</option>
                 <option value="Llamada MX">Llamada MX (656 820 4699)</option>
-                <option value="Llamada USA/CA">Llamada USA/CA (915 266 2408)</option>
+                <option value="Llamada USA/CA">Llamada USA/CA (915 333 5483)</option>
                 <option value="Correo">Correo</option>
                 <option value="Visita local">Visita local</option>
               </select>
@@ -243,6 +243,37 @@
       <!-- TAB 5: PÍXELES Y CONFIGURACIÓN -->
       <section id="tab-pixeles" class="tab-panel hidden space-y-6">
         <form id="config-form" class="space-y-6">
+          <!-- 4 Hubs Maestros de Agencia (copiar y mandar a clientes) -->
+          <div class="p-6 rounded-2xl bg-gradient-to-br from-brass/10 to-obsidianCard border border-brass/35 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <h2 class="text-base font-semibold text-white">IDs Maestros de Agencia (Partner)</h2>
+                <p class="text-xs text-slate-400 mt-0.5">Manda estos IDs a tus clientes para que te den acceso sin compartir contraseñas.</p>
+              </div>
+              <button type="button" onclick="navigator.clipboard.writeText('Alta de Accesos — Márquez Studio\n\n1. Meta Business Portfolio: 1588060771500260\n2. Pinterest Business (permiso Publisher): 564146428230790303\n3. TikTok Business Center: 7724356744192737281\n4. Google Ads MCC: 518-975-7999').then(()=>showToast('Ficha de 4 IDs copiada'))" class="shrink-0 px-3.5 py-2 rounded-lg bg-brass text-obsidian font-semibold text-xs hover:bg-white transition-colors">
+                Copiar ficha completa
+              </button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+              <div class="p-3 rounded-xl bg-obsidian border border-white/10">
+                <p class="text-[10px] uppercase tracking-wider text-slate-400">Meta Business</p>
+                <p class="mt-1 font-mono font-semibold text-brass select-all">1588060771500260</p>
+              </div>
+              <div class="p-3 rounded-xl bg-obsidian border border-white/10">
+                <p class="text-[10px] uppercase tracking-wider text-slate-400">Pinterest Business</p>
+                <p class="mt-1 font-mono font-semibold text-brass select-all">564146428230790303</p>
+              </div>
+              <div class="p-3 rounded-xl bg-obsidian border border-white/10">
+                <p class="text-[10px] uppercase tracking-wider text-slate-400">TikTok Business Center</p>
+                <p class="mt-1 font-mono font-semibold text-brass select-all">7724356744192737281</p>
+              </div>
+              <div class="p-3 rounded-xl bg-obsidian border border-white/10">
+                <p class="text-[10px] uppercase tracking-wider text-slate-400">Google Ads MCC</p>
+                <p class="mt-1 font-mono font-semibold text-brass select-all">518-975-7999</p>
+              </div>
+            </div>
+          </div>
+
           <!-- Conexión Apps Script -->
           <div class="p-6 rounded-2xl bg-obsidianCard border border-white/10 space-y-4">
             <h2 class="text-base font-semibold text-white">Conexión a Google Sheets (Apps Script)</h2>
@@ -292,6 +323,10 @@
                 <label class="block text-slate-400 mb-1">8. Pinterest Tag ID</label>
                 <input id="cfg-pinterest_tag_id" type="text" placeholder="Ej. 2612345678901" class="w-full px-3.5 py-2.5 rounded-lg bg-obsidian border border-white/15 text-white focus:outline-none focus:border-brass" />
               </div>
+              <div class="md:col-span-2">
+                <label class="block text-slate-400 mb-1">Verificación de dominio Pinterest (solo el código <code>content</code> de <code>p:domain_verify</code>)</label>
+                <input id="cfg-pinterest_domain_verify" type="text" placeholder="Ej. a1b2c3d4e5f6g7h8i9j0..." class="w-full px-3.5 py-2.5 rounded-lg bg-obsidian border border-white/15 text-white font-mono focus:outline-none focus:border-brass" />
+              </div>
               <div>
                 <label class="block text-slate-400 mb-1">9. Snapchat Pixel ID</label>
                 <input id="cfg-snap_pixel_id" type="text" placeholder="Ej. xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx" class="w-full px-3.5 py-2.5 rounded-lg bg-obsidian border border-white/15 text-white focus:outline-none focus:border-brass" />
@@ -309,7 +344,7 @@
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
               <div>
                 <label class="block text-slate-400 mb-1">Teléfono USA y Canadá</label>
-                <input id="cfg-telefono_usa" type="text" placeholder="915 266 2408" class="w-full px-3.5 py-2.5 rounded-lg bg-obsidian border border-white/15 text-white focus:outline-none focus:border-brass" />
+                <input id="cfg-telefono_usa" type="text" placeholder="915 333 5483" class="w-full px-3.5 py-2.5 rounded-lg bg-obsidian border border-white/15 text-white focus:outline-none focus:border-brass" />
               </div>
               <div>
                 <label class="block text-slate-400 mb-1">Teléfono México</label>
@@ -506,6 +541,7 @@
       'pinterest_tag_id',
       'snap_pixel_id',
       'microsoft_uet_id',
+      'pinterest_domain_verify',
       'telefono_usa',
       'telefono_mx',
       'whatsapp_principal',
@@ -584,7 +620,8 @@
         pinterest_tag_id: '',
         snap_pixel_id: '',
         microsoft_uet_id: '',
-        telefono_usa: '915 266 2408',
+        pinterest_domain_verify: '',
+        telefono_usa: '915 333 5483',
         telefono_mx: '656 820 4699',
         whatsapp_principal: '526568204699',
         moneda: 'USD',
